@@ -5,10 +5,14 @@ export const translations = {
       cta: "Add or correct a retreat"
     },
     hero: {
-      title: "Sports camps",
-      titleHighlight: "across Europe, compared.",
+      title: "Pack your bags.",
+      titleHighlight: "Train somewhere you love.",
       subtitle: "Dates, lengths and prices collected from the organizers. You book directly with them.",
       searchDestination: "All countries",
+      sportLabel: "Sport",
+      allSports: "All sports",
+      countryLabel: "Country",
+      whenLabel: "Keyword or date",
       searchWhen: "Keyword or date",
       seeAll: "See the departures",
       betaNote: "Beta: listings are collected by hand from organizers' websites and checked regularly."
@@ -65,10 +69,14 @@ export const translations = {
       cta: "Ajouter ou corriger une retraite"
     },
     hero: {
-      title: "Les camps sportifs",
-      titleHighlight: "d'Europe, comparés.",
-      subtitle: "Dates, durées et prix relevés chez les organisateurs. Vous réservez directement chez eux.",
+      title: "Pars t'entraîner",
+      titleHighlight: "là où ça te donne envie.",
+      subtitle: "Dates, durées et prix relevés chez les organisateurs. Tu réserves directement chez eux.",
       searchDestination: "Tous les pays",
+      sportLabel: "Sport",
+      allSports: "Tous les sports",
+      countryLabel: "Pays",
+      whenLabel: "Mot-clé ou date",
       searchWhen: "Mot-clé ou date",
       seeAll: "Voir les départs",
       betaNote: "Version bêta : les fiches sont relevées à la main sur les sites des organisateurs et revérifiées régulièrement."

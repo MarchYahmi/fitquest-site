@@ -49,7 +49,6 @@ export default function FitQuestLanding() {
   }, [filters]);
 
   const hasFilters = filters.sport || filters.country || filters.query;
-  const cols = t.retreats.cols;
 
   return (
     <div className="min-h-screen">
@@ -60,7 +59,7 @@ export default function FitQuestLanding() {
 
         {/* Départs */}
         <section id="retreats" className="max-w-7xl mx-auto px-5 md:px-8 pb-20 scroll-mt-4">
-          <div className="flex flex-wrap items-end justify-between gap-3 border-t-2 border-ink pt-6">
+          <div className="flex flex-wrap items-end justify-between gap-3 pt-2">
             <h2 className="stretch-wide text-2xl md:text-3xl font-extrabold tracking-tight">
               {t.retreats.title}
             </h2>
@@ -83,19 +82,7 @@ export default function FitQuestLanding() {
 
           {filtered.length > 0 ? (
             <>
-              {/* En-têtes de colonnes (bureau) */}
-              <div
-                aria-hidden="true"
-                className="hidden md:grid md:grid-cols-[7rem_14rem_minmax(0,1fr)_12rem_5.5rem_9rem] gap-x-6 px-3 pb-2 text-xs font-semibold text-ink/60 border-b-2 border-ink"
-              >
-                <span></span>
-                <span>{cols.dates}</span>
-                <span>{cols.retreat}</span>
-                <span>{cols.place}</span>
-                <span>{cols.duration}</span>
-                <span className="text-right">{cols.price}</span>
-              </div>
-              <ul className="border-t-2 border-ink md:border-t-0">
+              <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-12">
                 {filtered.map((retreat) => (
                   <RetreatRow key={retreat.id} retreat={retreat} lang={lang} t={t} />
                 ))}
