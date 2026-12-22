@@ -2,51 +2,60 @@ export const translations = {
   en: {
     nav: {
       logo: "FitQuest",
-      cta: "List your retreat"
+      cta: "List or correct a retreat"
     },
     hero: {
       title: "Find your next",
       titleHighlight: "sports adventure",
-      subtitle: "The best intensive fitness retreats across Europe. CrossFit, Hyrox, trail, bootcamp — all in one place.",
+      subtitle: "A directory of intensive sports retreats across Europe. CrossFit, Hyrox, trail, bootcamp, yoga — compared in one place.",
       cta: "Explore retreats",
       searchSport: "Sport",
       searchDestination: "Destination",
-      searchWhen: "When?",
+      searchWhen: "Keyword or date",
       searchButton: "Search",
-      comingSoon: "Coming soon — Sign up to be notified at launch"
+      betaNote: "Beta — listings are collected by hand from organizers' websites and checked regularly."
     },
     retreats: {
-      title: "Featured retreats",
-      viewAll: "View all",
+      title: "Retreats",
+      result: "retreat",
+      results: "retreats",
+      reset: "Reset filters",
+      noResults: "No retreat matches these filters yet. Try another sport or destination.",
+      disclaimer: "Information comes from the organizers' own websites. Always check dates, prices and conditions with the organizer before booking. FitQuest does not take bookings.",
       from: "From",
-      perPerson: "/ person"
+      perPerson: "/ person",
+      perWeek: "/ week",
+      priceOnSite: "Price on the organizer's site",
+      datesOnSite: "Dates on the organizer's site",
+      viewOffer: "See the offer on the organizer's site",
+      verified: "Checked on"
     },
     sports: {
-      title: "Explore by sport"
+      title: "Filter by sport"
     },
     why: {
-      title: "Why FitQuest?",
+      title: "How FitQuest works",
       items: [
-        { title: "Curated selection", desc: "Only the best intensive retreats, handpicked for athletes like you" },
-        { title: "Easy booking", desc: "Compare, choose and book your next adventure in minutes" },
-        { title: "Real reviews", desc: "Authentic feedback from athletes who've been there" }
+        { title: "One place to compare", desc: "Intensive retreats scattered across many sites, gathered with location, duration, dates and price." },
+        { title: "Direct links, no middleman", desc: "Each listing sends you to the organizer's own page. You book directly with them." },
+        { title: "Checked by hand", desc: "Each listing shows the date it was last checked. Spotted an error? Tell us and we fix it." }
       ]
     },
     organizers: {
       title: "Are you a retreat organizer?",
-      subtitle: "Join as a founding partner. Free listing. Premium visibility.",
+      subtitle: "Your retreat is already listed? Ask us to correct or remove it. Not listed yet? Add it for free.",
       form: {
         name: "Your name",
         email: "Your email",
         organization: "Organization / Retreat name",
-        message: "Tell us about your retreat",
+        message: "Tell us about your retreat, or what to correct",
         submit: "Send",
         success: "Message sent! We'll get back to you within 48h.",
         error: "Error sending message. Please try again."
       }
     },
     footer: {
-      tagline: "The marketplace for intensive sports retreats in Europe",
+      tagline: "The directory of intensive sports retreats in Europe",
       copyright: "© 2026 FitQuest. All rights reserved.",
       contact: "Contact"
     }
@@ -54,51 +63,60 @@ export const translations = {
   fr: {
     nav: {
       logo: "FitQuest",
-      cta: "Référencer ma retraite"
+      cta: "Ajouter ou corriger une retraite"
     },
     hero: {
       title: "Trouvez votre prochaine",
       titleHighlight: "aventure sportive",
-      subtitle: "Les meilleures retraites sportives intensives en Europe. CrossFit, Hyrox, trail, bootcamp — tout au même endroit.",
+      subtitle: "L'annuaire des retraites sportives intensives en Europe. CrossFit, Hyrox, trail, bootcamp, yoga — comparés au même endroit.",
       cta: "Explorer les retraites",
       searchSport: "Sport",
       searchDestination: "Destination",
-      searchWhen: "Quand ?",
+      searchWhen: "Mot-clé ou date",
       searchButton: "Rechercher",
-      comingSoon: "Bientôt disponible — Inscrivez-vous pour être informé du lancement"
+      betaNote: "Version bêta — les fiches sont relevées à la main sur les sites des organisateurs et revérifiées régulièrement."
     },
     retreats: {
-      title: "Retraites à la une",
-      viewAll: "View all",
+      title: "Les retraites",
+      result: "retraite",
+      results: "retraites",
+      reset: "Réinitialiser les filtres",
+      noResults: "Aucune retraite ne correspond à ces filtres pour le moment. Essayez un autre sport ou une autre destination.",
+      disclaimer: "Les informations proviennent des sites des organisateurs. Vérifiez toujours les dates, les prix et les conditions auprès de l'organisateur avant de réserver. FitQuest ne prend pas de réservations.",
       from: "À partir de",
-      perPerson: "/ pers."
+      perPerson: "/ pers.",
+      perWeek: "/ semaine",
+      priceOnSite: "Tarif sur le site de l'organisateur",
+      datesOnSite: "Dates sur le site de l'organisateur",
+      viewOffer: "Voir l'offre chez l'organisateur",
+      verified: "Vérifié le"
     },
     sports: {
-      title: "Explorer par sport"
+      title: "Filtrer par sport"
     },
     why: {
-      title: "Pourquoi FitQuest ?",
+      title: "Comment fonctionne FitQuest",
       items: [
-        { title: "Sélection rigoureuse", desc: "Uniquement les meilleures retraites intensives, sélectionnées pour des athlètes comme vous" },
-        { title: "Réservation simple", desc: "Comparez, choisissez et réservez votre prochaine aventure en quelques minutes" },
-        { title: "Avis authentiques", desc: "Des retours d'expérience réels d'athlètes qui y sont allés" }
+        { title: "Tout au même endroit", desc: "Des retraites intensives éparpillées sur de nombreux sites, réunies avec lieu, durée, dates et prix." },
+        { title: "Liens directs, sans intermédiaire", desc: "Chaque fiche vous renvoie vers la page de l'organisateur. Vous réservez directement chez lui." },
+        { title: "Vérifié à la main", desc: "Chaque fiche indique sa date de dernière vérification. Une erreur ? Signalez-la, nous la corrigeons." }
       ]
     },
     organizers: {
       title: "Vous êtes organisateur ?",
-      subtitle: "Rejoignez-nous en tant que partenaire fondateur. Gratuit. Visibilité premium.",
+      subtitle: "Votre retraite est déjà listée ? Demandez-nous de la corriger ou de la retirer. Pas encore ? Ajoutez-la gratuitement.",
       form: {
         name: "Votre nom",
         email: "Votre email",
         organization: "Organisation / Nom de la retraite",
-        message: "Parlez-nous de votre retraite",
+        message: "Parlez-nous de votre retraite, ou de ce qu'il faut corriger",
         submit: "Envoyer",
         success: "Message envoyé ! Nous vous répondons sous 48h.",
         error: "Erreur lors de l'envoi. Veuillez réessayer."
       }
     },
     footer: {
-      tagline: "La marketplace des retraites sportives intensives en Europe",
+      tagline: "L'annuaire des retraites sportives intensives en Europe",
       copyright: "© 2026 FitQuest. Tous droits réservés.",
       contact: "Contact"
     }
