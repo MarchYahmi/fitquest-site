@@ -1,3 +1,4 @@
+import '@fontsource-variable/archivo/standard.css'
 import './globals.css'
 
 export const metadata = {

@@ -12,7 +12,7 @@ const IMG = {
 
 const VERIFIED = "2026-12-18";
 
-export const retreats = [
+const RAW = [
   // ——— Bootcamp / CrossFit ———
   {
     id: "scamp-provence-7j",
@@ -273,6 +273,24 @@ export const retreats = [
     image: IMG.YOGA, verifiedAt: VERIFIED,
   },
 ];
+
+// Premier jour connu du départ le plus proche : sert uniquement au tri (les fiches sans date passent après).
+const START = {
+  "tif-jura-multisport": "2027-01-22",
+  "tif-vercors-intensif": "2027-02-05",
+  "tif-vercors-ski": "2027-02-05",
+  "tif-collioure-cadaques": "2027-02-12",
+  "tif-calanques": "2027-02-12",
+  "tlw-marbella-2027": "2027-04-01",
+  "tlw-lisbonne-2027": "2027-05-01",
+  "chamonix-yoga-hike-2027": "2027-08-18",
+};
+
+export const retreats = [...RAW].sort((a, b) => {
+  const da = START[a.id] || "9999";
+  const db = START[b.id] || "9999";
+  return da === db ? 0 : da < db ? -1 : 1;
+});
 
 // Sports proposés dans les filtres
 export const sports = ["CrossFit", "Hyrox", "Trail", "Bootcamp", "HIIT", "Running", "Yoga", "Pilates"];

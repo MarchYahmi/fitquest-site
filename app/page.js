@@ -1,13 +1,13 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 // Data
-import { retreats, sports } from './data/retreats';
+import { retreats } from './data/retreats';
 import { translations } from './data/translations';
 
 // Components
-import { Navbar, Hero, RetreatCard, PartnerForm, Footer } from './components';
+import { Navbar, Hero, RetreatRow, PartnerForm, Footer } from './components';
 
 const EMPTY_FILTERS = { sport: '', country: '', query: '' };
 
@@ -34,6 +34,10 @@ export default function FitQuestLanding() {
   const [filters, setFilters] = useState(EMPTY_FILTERS);
   const t = translations[lang];
 
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
   const filtered = useMemo(() => {
     const q = norm(filters.query.trim());
     return retreats.filter((r) => {
@@ -45,101 +49,81 @@ export default function FitQuestLanding() {
   }, [filters]);
 
   const hasFilters = filters.sport || filters.country || filters.query;
-
-  const toggleSport = (sport) =>
-    setFilters((f) => ({ ...f, sport: f.sport === sport ? '' : sport }));
+  const cols = t.retreats.cols;
 
   return (
-    <div className="min-h-screen bg-neutral-950 text-white font-sans">
-      {/* Navigation */}
+    <div className="min-h-screen">
       <Navbar t={t} lang={lang} setLang={setLang} />
 
-      {/* Hero Section */}
-      <Hero t={t} lang={lang} filters={filters} setFilters={setFilters} />
+      <main>
+        <Hero t={t} lang={lang} filters={filters} setFilters={setFilters} count={filtered.length} />
 
-      {/* Sports Filter */}
-      <section className="py-10 px-6 border-t border-white/5">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-lg text-white/40 mb-4">{t.sports.title}</h2>
-          <div className="flex flex-wrap gap-3">
-            {sports.map((sport) => {
-              const active = filters.sport === sport;
-              const count = retreats.filter((r) => r.sports.includes(sport)).length;
-              return (
-                <button
-                  key={sport}
-                  type="button"
-                  onClick={() => toggleSport(sport)}
-                  aria-pressed={active}
-                  disabled={count === 0}
-                  className={`px-5 py-2.5 border text-sm rounded-full transition ${
-                    active
-                      ? 'bg-white text-black border-white'
-                      : 'border-white/10 text-white/70 hover:bg-white hover:text-black'
-                  } ${count === 0 ? 'opacity-30 cursor-not-allowed hover:bg-transparent hover:text-white/70' : ''}`}
-                >
-                  {sport} <span className="text-xs opacity-60">{count}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Retreats directory */}
-      <section id="retreats" className="py-16 px-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-wrap justify-between items-end gap-4 mb-3">
-            <h2 className="text-2xl md:text-3xl font-light">{t.retreats.title}</h2>
-            <div className="flex items-center gap-4 text-sm text-white/40">
-              <span>
+        {/* Départs */}
+        <section id="retreats" className="max-w-7xl mx-auto px-5 md:px-8 pb-20 scroll-mt-4">
+          <div className="flex flex-wrap items-end justify-between gap-3 border-t-2 border-ink pt-6">
+            <h2 className="stretch-wide text-2xl md:text-3xl font-extrabold tracking-tight">
+              {t.retreats.title}
+            </h2>
+            <div className="flex items-center gap-4 text-sm">
+              <span aria-live="polite" className="tnum">
                 {filtered.length} {filtered.length > 1 ? t.retreats.results : t.retreats.result}
               </span>
               {hasFilters && (
                 <button
                   type="button"
                   onClick={() => setFilters(EMPTY_FILTERS)}
-                  className="underline hover:text-white transition"
+                  className="underline underline-offset-4 font-semibold"
                 >
                   {t.retreats.reset}
                 </button>
               )}
             </div>
           </div>
-          <p className="text-white/30 text-sm mb-10 max-w-3xl">{t.retreats.disclaimer}</p>
+          <p className="mt-3 mb-8 text-sm text-ink/70 max-w-[70ch]">{t.retreats.disclaimer}</p>
 
           {filtered.length > 0 ? (
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filtered.map((retreat) => (
-                <RetreatCard key={retreat.id} retreat={retreat} lang={lang} t={t} />
-              ))}
-            </div>
+            <>
+              {/* En-têtes de colonnes (bureau) */}
+              <div
+                aria-hidden="true"
+                className="hidden md:grid md:grid-cols-[7rem_14rem_minmax(0,1fr)_12rem_5.5rem_9rem] gap-x-6 px-3 pb-2 text-xs font-semibold text-ink/60 border-b-2 border-ink"
+              >
+                <span></span>
+                <span>{cols.dates}</span>
+                <span>{cols.retreat}</span>
+                <span>{cols.place}</span>
+                <span>{cols.duration}</span>
+                <span className="text-right">{cols.price}</span>
+              </div>
+              <ul className="border-t-2 border-ink md:border-t-0">
+                {filtered.map((retreat) => (
+                  <RetreatRow key={retreat.id} retreat={retreat} lang={lang} t={t} />
+                ))}
+              </ul>
+            </>
           ) : (
-            <p className="text-white/50 py-16 text-center">{t.retreats.noResults}</p>
+            <p className="py-16 text-lg">{t.retreats.noResults}</p>
           )}
-        </div>
-      </section>
+        </section>
 
-      {/* How it works */}
-      <section className="py-20 px-6 bg-white text-black">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-2xl md:text-4xl font-light mb-16">{t.why.title}</h2>
-          <div className="grid md:grid-cols-3 gap-12">
-            {t.why.items.map((item, i) => (
-              <div key={i}>
-                <div className="text-4xl font-light text-black/10 mb-4">0{i + 1}</div>
-                <h3 className="text-lg font-medium mb-2">{item.title}</h3>
-                <p className="text-black/60 leading-relaxed">{item.desc}</p>
+        {/* Fonctionnement */}
+        <section className="max-w-7xl mx-auto px-5 md:px-8 pb-20">
+          <h2 className="stretch-wide text-2xl md:text-3xl font-extrabold tracking-tight mb-8">
+            {t.why.title}
+          </h2>
+          <div className="grid md:grid-cols-3 gap-8">
+            {t.why.items.map((item) => (
+              <div key={item.title} className="border-t-2 border-ink pt-4">
+                <h3 className="font-bold mb-2">{item.title}</h3>
+                <p className="leading-snug text-ink/80 max-w-[40ch]">{item.desc}</p>
               </div>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Partner Form */}
-      <PartnerForm t={t} />
+        <PartnerForm t={t} />
+      </main>
 
-      {/* Footer */}
       <Footer t={t} />
     </div>
   );

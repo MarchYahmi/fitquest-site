@@ -1,36 +1,40 @@
 'use client';
 
 import { config } from '../lib/config';
-import SearchBar from './SearchBar';
+import FilterBar from './FilterBar';
 
-export default function Hero({ t, lang, filters, setFilters }) {
+export default function Hero({ t, lang, filters, setFilters, count }) {
   return (
-    <section className="relative pt-32 pb-20 px-6 min-h-screen flex items-center">
-      {/* Background Image */}
-      <div
-        className="absolute inset-0 z-0"
-        style={{
-          backgroundImage: `url(${config.heroImage})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-        }}
-      >
-        <div className="absolute inset-0 bg-black/70"></div>
+    <section id="top" className="max-w-7xl mx-auto px-5 md:px-8 pt-10 md:pt-16 pb-12 md:pb-16">
+      <div className="grid md:grid-cols-12 gap-8 md:gap-12 items-end">
+        <div className="md:col-span-7">
+          <h1 className="stretch-wide text-[2.3rem] sm:text-5xl lg:text-[3.5rem] font-extrabold leading-[1] tracking-tight">
+            {t.hero.title}
+            <br />
+            {t.hero.titleHighlight}
+          </h1>
+          <p className="mt-6 text-lg max-w-[44ch] leading-snug">{t.hero.subtitle}</p>
+        </div>
+
+        <div className="md:col-span-5">
+          <div className="photo aspect-[16/9] md:aspect-[4/3]">
+            <img
+              src={config.heroImage}
+              alt=""
+              onError={(e) => { e.currentTarget.style.display = 'none'; }}
+            />
+          </div>
+        </div>
       </div>
 
-      <div className="max-w-4xl mx-auto text-center relative z-10">
-        <h1 className="text-4xl md:text-6xl lg:text-7xl font-light tracking-tight leading-tight mb-6">
-          {t.hero.title}
-          <br />
-          <span className="text-orange-500">{t.hero.titleHighlight}</span>
-        </h1>
-        <p className="text-lg md:text-xl text-white/50 max-w-2xl mx-auto mb-10">
-          {t.hero.subtitle}
-        </p>
-
-        <SearchBar t={t} lang={lang} filters={filters} setFilters={setFilters} />
-
-        <p className="text-white/30 text-sm">{t.hero.betaNote}</p>
+      <div className="mt-10 md:mt-14">
+        <FilterBar t={t} lang={lang} filters={filters} setFilters={setFilters} />
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-sm">
+          <a href="#retreats" className="font-semibold underline underline-offset-4 decoration-2">
+            {t.hero.seeAll} ({count})
+          </a>
+          <p className="text-ink/60 max-w-[60ch]">{t.hero.betaNote}</p>
+        </div>
       </div>
     </section>
   );
