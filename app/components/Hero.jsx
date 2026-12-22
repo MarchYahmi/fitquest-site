@@ -3,7 +3,7 @@
 import { config } from '../lib/config';
 import SearchBar from './SearchBar';
 
-export default function Hero({ t, lang }) {
+export default function Hero({ t, lang, filters, setFilters }) {
   return (
     <section className="relative pt-32 pb-20 px-6 min-h-screen flex items-center">
       {/* Background Image */}
@@ -28,9 +28,9 @@ export default function Hero({ t, lang }) {
           {t.hero.subtitle}
         </p>
 
-        <SearchBar t={t} lang={lang} />
+        <SearchBar t={t} lang={lang} filters={filters} setFilters={setFilters} />
 
-        <p className="text-white/30 text-sm">{t.hero.comingSoon}</p>
+        <p className="text-white/30 text-sm">{t.hero.betaNote}</p>
       </div>
     </section>
   );
